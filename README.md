@@ -10,7 +10,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://docker.com)
 [![CI](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
 
-CaseMind AI is a commercial-grade digital investigation and forensic intelligence platform built for complex enterprise, financial crime, and defense-grade investigative workflows. It pairs advanced computer vision heuristics (Error Level Analysis, high-pass noise variance, deep EXIF GPS parsing) with PDF intelligence, an interactive NetworkX knowledge graph, a dynamic temporal conflict timeline, an explainable Gemini-powered copilot, an automated **Cryptographic Chain of Custody**, and a ReportLab Executive PDF generator.
+CaseMind AI is a local-first investigation workspace prototype for organizing case evidence, reviewing image and PDF analysis, exploring case relationships and timelines, and drafting reports. The seeded **Operation CyberLoom** workspace is fictional showcase data. Analysis panels provide investigative leads and should be reviewed against original evidence; this project is not a certified forensic or legal system.
 
 ---
 
@@ -19,12 +19,12 @@ CaseMind AI is a commercial-grade digital investigation and forensic intelligenc
 ### 1. Cryptographic Chain of Custody & Audit Trail 🔥
 - **Automatic Intake Hashing:** Every ingested digital asset is instantly hashed via **SHA-256** upon intake.
 - **On-Demand Integrity Verification:** 1-click cryptographic re-hashing against the original physical file on disk to guarantee zero post-ingest tampering.
-- **HMAC Provable Audit Ledger:** Every evidence transfer, forensic scan, and export event is cryptographically signed and permanently logged in the custody ledger.
+- **Custody Event Log:** Evidence intake and custody events are recorded in the application database. This demo does not claim tamper-proof or independently verified chain of custody.
 
 ### 2. Image Forensics Studio
-- **Error Level Analysis (ELA):** Detects localized JPEG compression discrepancies and spliced text/stamps at adjustable 15x resave amplification.
+- **Error Level Analysis (ELA):** Visualizes JPEG compression differences as a review aid; differences do not by themselves prove editing.
 - **High-Pass Noise Variance:** Maps sensor noise distributions across image quadrants to expose composite splicing.
-- **Deep EXIF & GPS Parser:** Extracts camera make, model, lens parameters, software signatures (*Adobe Photoshop, Midjourney, Canva*), and resolves exact GPS map coordinates.
+- **EXIF Review:** Displays available image metadata where present. Metadata can be absent or altered and is not independently authenticated.
 
 ### 3. Document & PDF Intelligence
 - **PyMuPDF Extraction:** Parses complex legal agreements, contracts, and financial statements.
@@ -42,7 +42,7 @@ CaseMind AI is a commercial-grade digital investigation and forensic intelligenc
 ### 6. Explainable AI Copilot (Google Gemini + Local Engine)
 - **Multi-Modal Reasoning:** Multi-step deduction citing specific Evidence IDs (`EVD-2026-001`).
 - **Telemetry & Explainability Modal:** Inspect exact prompt payloads, token counts, inference latencies (ms), confidence factor weights, and alternative hypotheses.
-- **Zero-Config Out-of-the-Box Mode:** Automatically uses the intelligent local forensic engine when no Gemini API key is configured.
+- **Local Demo Mode:** Uses the configured local provider when available. Gemini responses require a valid API key; provider availability and analysis depth depend on configuration.
 
 ### 7. Executive Report Studio (ReportLab PDF)
 - **Certified PDF Dossiers:** High-impact executive reports complete with case metadata, security clearance badges, evidence tables, timeline chronologies, entity matrices, and legal certification blocks.
@@ -133,3 +133,7 @@ npm run build
 
 ## 📄 License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Preview
+
+![CaseMind investigation workspace](docs/screenshots/casemind.jpg)
